@@ -4,8 +4,6 @@
 #include <algorithm>
 #include <stdexcept>
 using namespace std;
-
-// Student Class
 class Student {
 public:
     int id, marks, attendance, sports;
@@ -27,7 +25,6 @@ public:
     }
 };
 
-// Base Scholarship Class
 class Scholarship {
 public:
     virtual bool eligible(Student s) = 0;
@@ -36,8 +33,7 @@ public:
     virtual string type() = 0;
     virtual ~Scholarship() {}
 };
-
-// Merit Scholarship
+            
 class MeritScholarship : public Scholarship {
 public:
     bool eligible(Student s) override {
@@ -48,7 +44,7 @@ public:
     string type() override { return "Merit"; }
 };
 
-// Need Based Scholarship
+
 class NeedScholarship : public Scholarship {
 public:
     bool eligible(Student s) override {
@@ -61,7 +57,6 @@ public:
     string type() override { return "Need Based"; }
 };
 
-// Sports Scholarship
 class SportsScholarship : public Scholarship {
 public:
     bool eligible(Student s) override {
@@ -74,7 +69,7 @@ public:
     string type() override { return "Sports"; }
 };
 
-// Fund Manager Class
+
 class FundManager {
     const int totalFund;
     int remaining;
@@ -94,7 +89,7 @@ public:
     int getTotal() { return totalFund; }
 };
 
-// Candidate Structure
+
 struct Candidate {
     Student* student;
     Scholarship* scholarship;
@@ -150,7 +145,7 @@ int main() {
             }
         }
 
-        // Sort candidates by ranking
+    
         sort(candidates, candidates + count,
              [](Candidate a, Candidate b) {
                  return a.score > b.score;
